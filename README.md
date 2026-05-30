@@ -4,10 +4,6 @@ Developed a browser-based shooter game with player movement, shooting mechanics,
 
 Neon Shooter is a standalone browser action game built in one HTML file.
 
-## Location
-
-```text
-C:\Users\acer\Documents\Codex\2026-05-27\shooter-game.html
 ```
 
 ## How to Play
