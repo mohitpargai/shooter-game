@@ -310,6 +310,7 @@
       }
     }
   </style>
+  <script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -969,6 +970,21 @@
     resize();
     updateHud();
     requestAnimationFrame(loop);
+  </script>
+  <!-- PLAYGAMA_BRIDGE_INIT -->
+  <script>
+    // Initialize Playgama Bridge for platform integration.
+    if (window.bridge && typeof window.bridge.initialize === "function") {
+      window.bridge.initialize()
+        .then(() => {
+          try {
+            if (window.bridge.platform && typeof window.bridge.platform.sendMessage === "function") {
+              window.bridge.platform.sendMessage("game_ready");
+            }
+          } catch (e) { console.warn("Playgama Bridge ready message:", e); }
+        })
+        .catch((error) => console.warn("Playgama Bridge initialization failed:", error));
+    }
   </script>
 </body>
 </html>
